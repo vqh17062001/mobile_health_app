@@ -26,7 +26,6 @@ class StartActivity : AppCompatActivity() {
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
         // Use the NoActionBar theme for full screen experience
         setTheme(R.style.Theme_Mobile_health_app_NoActionBar)
         

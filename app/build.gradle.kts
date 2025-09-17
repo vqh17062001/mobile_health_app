@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     id ("io.realm.kotlin") version ("2.3.0")
-    kotlin("plugin.serialization")
+    kotlin("plugin.serialization") // add this
     id("kotlin-parcelize")
 }
 
@@ -32,6 +32,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true // add this
     }
     kotlinOptions {
         jvmTarget = "17"
@@ -44,6 +45,7 @@ android {
         packaging {
             resources {
                 excludes.add("META-INF/native-image/**")
+                pickFirsts.add("META-INF/native-image/org.mongodb/bson/native-image.properties") // add this
             }
         }
     }
@@ -64,15 +66,18 @@ dependencies {
     implementation("com.nulab-inc:zxcvbn:1.9.0")
 
     // MongoDB dependencies
-    implementation(platform("org.mongodb:mongodb-driver-bom:5.5.0"))
+    implementation(platform("org.mongodb:mongodb-driver-bom:5.5.1"))
     implementation("org.mongodb:mongodb-driver-kotlin-coroutine")
-    implementation("org.mongodb:bson-kotlinx:5.5.0")
+    implementation("org.mongodb:bson-kotlinx:5.5.1")
 
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
 
     implementation ("io.realm.kotlin:library-base:2.3.0")
 
     implementation("io.realm.kotlin:library-sync:2.3.0")
+
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4") // add this
+
 
 
     // chỉ include đúng file AAR:
