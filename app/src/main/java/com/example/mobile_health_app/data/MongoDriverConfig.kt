@@ -20,6 +20,16 @@ object MongoDriverConfig {
             "ac-tnmfxf7-shard-00-01.x8r70w6.mongodb.net:27017,\n" +
             "ac-tnmfxf7-shard-00-02.x8r70w6.mongodb.net:27017/\n" +
             "?tls=true&replicaSet=atlas-mn06by-shard-0&authSource=admin&retryWrites=true&w=majority&appName=Cluster0\n"
+
+//    private const val CONNECTION_STRING = "mongodb://vqh17062001:<ENC_PASS>\n" +
+//            "@159.143.173.30:27017,159.143.173.82:27017,159.143.173.57:27017/\n" +
+//            "?tls=true\n" +
+//            "&tlsAllowInvalidHostnames=true\n" +
+//            "&replicaSet=atlas-mn06by-shard-0\n" +
+//            "&authSource=admin\n" +
+//            "&retryWrites=true&w=majority\n" +
+//            "&appName=Cluster0\n"
+
     //private const val CONNECTION_STRING = "mongodb+srv://vqh17062001:DIVwKBD0iFxfHVsL@cluster0.x8r70w6.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
     private const val DATABASE_NAME = "health_monitor"
 

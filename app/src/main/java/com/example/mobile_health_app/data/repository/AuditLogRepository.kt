@@ -12,6 +12,7 @@ import org.bson.types.ObjectId
 import org.bson.conversions.Bson
 
 import com.mongodb.client.model.Filters
+import kotlinx.coroutines.NonCancellable
 
 class AuditLogRepository {
     // Lint khuyên không viết HOA toàn bộ: đổi TAG -> tag
@@ -48,7 +49,9 @@ class AuditLogRepository {
                 put("detail", detail)
             }
 
-            coll.insertOne(dataDoc) // suspend
+            withContext(NonCancellable) {
+                coll.insertOne(dataDoc)    // suspend
+            }
             Log.d(tag, "Audit log inserted: ${auditLog.action}")
             true
         } catch (e: Exception) {
